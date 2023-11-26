@@ -18,8 +18,8 @@
 
 1. Create a user account and setup for [autologin](https://help.roonlabs.com/portal/en/kb/articles/configuring-windows-to-log-in-automatically-for-headless-servers)
 1. Install [wine and VARA](https://oe7drt.com/posts/2021/18-winlink-and-vara-on-linux/)
-1. Install rigctld from (hamlib)[https://hamlib.github.io]
-1. Install (varanny)[https://github.com/islandmagic/varanny/releases]
+1. Install rigctld from [hamlib](https://hamlib.github.io)
+1. Install [varanny](https://github.com/islandmagic/varanny/releases)
 1. Use and edit [configuration for linux](https://github.com/islandmagic/varanny/blob/master/sample-configs/varanny.linux.json)
 
 ## Troubleshooting
