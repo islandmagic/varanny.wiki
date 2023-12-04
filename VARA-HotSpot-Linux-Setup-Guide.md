@@ -19,6 +19,7 @@
 1. Install wine and VARA. Follow this step-by-step [recipe](https://oe7drt.com/posts/2021/18-winlink-and-vara-on-linux/) or run this [script](https://github.com/WheezyE/Winelink)
 1. Install rigctld from [hamlib](https://hamlib.github.io)
 1. Install [varanny](https://github.com/islandmagic/varanny/releases)
+1. Setup `udev` [rules](https://inegm.medium.com/persistent-names-for-usb-serial-devices-in-linux-dev-ttyusbx-dev-custom-name-fd49b5db9af1) so that USB devices can be mapped by name
 1. Use and edit [configuration for linux](https://github.com/islandmagic/varanny/blob/master/sample-configs/varanny.linux.json)
 1. Setup varanny to auto start
 1. Setup a WiFi hotspot
@@ -31,4 +32,12 @@ $ sudo usermod -a -G dialout $USER
 To verify if current user is in the group:
 ```
 $ getent group dialout
+```
+
+## udev Rules for IC-705
+```
+$ sudo cat /etc/udev/rules.d/99-ic-705.rules 
+KERNEL=="ttyACM[0-9]*", SUBSYSTEM=="tty", ATTRS{product}=="IC-705", ENV{PROD}="IC-705"
+ENV{PROD}=="IC-705", SUBSYSTEMS=="usb", ATTRS{bInterfaceNumber}=="00", SYMLINK+="ic-705a"
+ENV{PROD}=="IC-705", SUBSYSTEMS=="usb", ATTRS{bInterfaceNumber}=="02", SYMLINK+="ic-705b"
 ```
