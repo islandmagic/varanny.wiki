@@ -16,7 +16,7 @@
 
 ## Installation
 
-1. Create a user account and setup for [autologin](https://help.roonlabs.com/portal/en/kb/articles/configuring-windows-to-log-in-automatically-for-headless-servers)
+1. Create a user account and setup for [autologin](https://www.intowindows.com/how-to-automatically-login-in-windows-10/)
 1. Install VARA FM and/or VARA HF
 1. For VARA HF, also install rigctld from [hamlib](https://hamlib.github.io) 
 1. Install varanny and setup [configuration](https://github.com/islandmagic/varanny#configuration)
