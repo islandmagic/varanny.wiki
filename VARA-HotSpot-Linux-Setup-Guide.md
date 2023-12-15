@@ -16,7 +16,7 @@
 
 ## Installation
 
-1. Install wine and VARA. Follow this step-by-step [recipe](https://oe7drt.com/posts/2021/18-winlink-and-vara-on-linux/) or run this [script](https://github.com/WheezyE/Winelink)
+1. Install wine and VARA. Follow this step-by-step [recipe](https://oe7drt.com/posts/2021/18-winlink-and-vara-on-linux/) or run this [script](https://github.com/WheezyE/Winelink) or follow this [guide](https://groups.io/g/VARA-MODEM/files/Wine/Setup%20VARA%20and%20RMS%20Express%20for%20Wine%20on%20Linux.pdf) 
 1. Install rigctld from [hamlib](https://hamlib.github.io)
 1. Install [varanny](https://github.com/islandmagic/varanny/releases)
 1. Setup `udev` [rules](https://inegm.medium.com/persistent-names-for-usb-serial-devices-in-linux-dev-ttyusbx-dev-custom-name-fd49b5db9af1) so that USB devices can be mapped by name
