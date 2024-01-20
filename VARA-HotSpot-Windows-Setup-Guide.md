@@ -4,7 +4,7 @@
 
 [digirig](https://digirig.net)
 
-[HDMI dummy plug](https://www.amazon.com/dp/B07YKGGQTJ)
+Optional: After some experimentation, seems that Windows 10 on the Beelink T4 Pro is fine auto-login without a screen attached. If you're running into problem, this may help [HDMI dummy plug](https://www.amazon.com/dp/B07YKGGQTJ) 
 
 ## Software
 
@@ -21,4 +21,4 @@
 1. For VARA HF, also install rigctld from [hamlib](https://hamlib.github.io) 
 1. Install varanny and setup [configuration](https://github.com/islandmagic/varanny#configuration)
 1. Setup varanny to auto launch at startup
-1. Setup Windows to start a WiFi [hotspot](https://gist.github.com/primaryobjects/8b54f7f4219960127f1f620116315a37) automatically
+1. Install [MyPublicWiFi](https://mypublicwifi.com/publicwifi/en/index.html). Set it up for No Internet sharing and make sure it autostart at launch. Unfortunately the built-in wifi hotspot from Windows does not restart after a reboot and also will not start without a WiFi or LAN connection.
