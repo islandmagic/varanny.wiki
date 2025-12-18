@@ -1,3 +1,5 @@
+# Watch the video https://radiomail.app/s9/portable-vara-fm-hotspot/
+
 ## Hardware
 
 [Beelink T4 Pro Mini PC](https://www.amazon.com/Beelink-Windows-Celeron-Computer-Supports/dp/B09373HTN7)
