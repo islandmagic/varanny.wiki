@@ -1,5 +1,3 @@
-# VARA Modem Linux Appliance
-
 A headless, field-deployable VARA FM / VARA HF appliance on Debian Linux with Wine, varanny, rigctld, and built-in Wi-Fi Access Point.
 
 ## Overview
