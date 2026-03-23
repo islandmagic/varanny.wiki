@@ -22,7 +22,7 @@ Core components:
 - Debian 13 (minimal)
 - Wine (32-bit)
 - Xvfb (virtual display)
-- varanny (control plane)
+- varanny (orchestrator)
 - rigctld (CAT/PTT)
 - hostapd (Wi-Fi AP)
 - dnsmasq (DHCP server)
@@ -32,9 +32,35 @@ Core components:
 - Ethernet (enp1s0): DHCP client  
 - Wi-Fi (wlp2s0): Access Point, 192.168.50.1  
 
-Both run simultaneously (no switching logic).
+Both run simultaneously.
 
 ## Installation Steps
+
+### 0. Install Debian
+
+* Download the Debian 12 ISO and flash to USB drive
+* Boot from USB on target machine
+* Install Debian
+
+Recommended choices:
+
+* Hostname: VARA-Modem
+* Root password: leave disabled
+* Create normal user: ham, password: ham
+* Partitioning: Guided - use entire disk
+* Package selection:
+** SSH Server
+** Standard system utilities
+** Uncheck *all* the desktop environments (GNOME, KDE, Xfce, LXDE, Cinnamon, MATE, etc.)
+
+* Reboot
+
+* Login and enable SSH access:
+
+```
+sudo systemctl enable ssh
+sudo systemctl start ssh
+```
 
 ### 1. Install Base Packages
 
@@ -80,12 +106,55 @@ sudo systemctl start xvfb
 
 ### 4. Install VARA (Wine)
 
+In order to install VARA, you need a display. Since the machine is headless, you won't be able to see the windows. What you need to do is install it remotely from another computer, via X11 Window. On another computer, download the VARA FM and VARA HF installer and copy to target computer. Then follow these steps:
+
 ```
-sudo -u vara env DISPLAY=:1 WINEARCH=win32 WINEPREFIX=/opt/vara/wineprefix-fm wineboot -i
+ssh -Y ham@vara-modem.local
+```
 
-sudo -u vara env -i HOME=/home/vara DISPLAY=:1 WINEARCH=win32 WINEPREFIX=/opt/vara/wineprefix-fm winetricks --unattended winxp dotnet35sp1 vb6run
+Then you need to copy the authorization cookie so that vara can use X11. You have to do it every session. There is probably a better way.
 
-sudo -u vara DISPLAY=:1 WINEPREFIX=/opt/vara/wineprefix-fm wine "VARA FM setup.exe"
+```
+sudo cp /home/ham/.Xauthority /home/vara/.Xauthority
+sudo chown vara:vara /home/vara/.Xauthority
+sudo chmod 600 /home/vara/.Xauthority
+```
+
+Then you can run various installers:
+
+```
+sudo -u vara \
+DISPLAY=localhost:10.0 \
+XAUTHORITY=/home/vara/.Xauthority \
+WINEPREFIX=/opt/vara/wineprefix-fm \
+wineboot -i
+```
+
+```
+sudo -u vara \ 
+env -i HOME=/home/vara 
+DISPLAY=localhost:10.0 \
+XAUTHORITY=/home/vara/.Xauthority \
+WINEPREFIX=/opt/vara/wineprefix-fm \
+winetricks --unattended winxp dotnet35sp1 vb6run
+```
+
+```
+sudo -u vara \
+env -i HOME=/home/vara 
+DISPLAY=localhost:10.0 \
+XAUTHORITY=/home/vara/.Xauthority \
+WINEPREFIX=/opt/vara/wineprefix-fm \
+wine "/opt/vara/installers/VARA FM setup (Run as Administrator).exe"
+```
+
+```
+sudo -u vara \
+env -i HOME=/home/vara 
+DISPLAY=localhost:10.0 \
+XAUTHORITY=/home/vara/.Xauthority \
+WINEPREFIX=/opt/vara/wineprefix-fm \
+wine "/opt/vara/installers/VARAFM.exe"
 ```
 
 Repeat for VARA HF.
