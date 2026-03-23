@@ -19,8 +19,8 @@ It runs headless and provides:
 
 Core components:
 
-- Debian 13 (minimal)
-- Wine (32-bit)
+- Debian 13
+- Wine
 - Xvfb (virtual display)
 - varanny (orchestrator)
 - rigctld (CAT/PTT)
@@ -38,7 +38,7 @@ Both run simultaneously.
 
 ### 0. Install Debian
 
-* Download the Debian 12 ISO and flash to USB drive
+* Download the Debian 13 ISO and flash to USB drive
 * Boot from USB on target machine
 * Install Debian
 
