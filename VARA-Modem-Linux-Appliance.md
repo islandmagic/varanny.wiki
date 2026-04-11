@@ -49,10 +49,9 @@ Recommended choices:
 * Create normal user: ham, password: ham
 * Partitioning: Guided - use entire disk
 * Package selection:
-** SSH Server
-** Standard system utilities
-** Uncheck *all* the desktop environments (GNOME, KDE, Xfce, LXDE, Cinnamon, MATE, etc.)
-
+* * SSH Server
+* * Standard system utilities
+* * Uncheck *all* the desktop environments (GNOME, KDE, Xfce, LXDE, Cinnamon, MATE, etc.)
 * Reboot
 
 * Login and enable SSH access:
@@ -62,13 +61,30 @@ sudo systemctl enable ssh
 sudo systemctl start ssh
 ```
 
+* Find ip so you can ssh into it
+```
+ip a
+```
+
 ### 1. Install Base Packages
 
+* SSH into computer
 ```
-sudo apt update
-sudo apt install -y sudo vim tmux curl wget git openssh-server avahi-daemon xauth x11-utils xvfb wine wine32 winetricks dnsmasq hostapd iw iproute2 alsa-utils golang-go libhamlib-utils
+ssh ham@<IP>
 ```
 
+* Install packages
+```
+sudo apt update
+sudo apt install -y sudo vim tmux curl wget git openssh-server avahi-daemon xauth x11-utils xvfb libwine dnsmasq hostapd iw iproute2 alsa-utils golang-go libhamlib-utils
+```
+
+* Install wine
+```
+sudo sed -i 's/ main/ main contrib/g' /etc/apt/sources.list
+sudo apt update
+sudo apt install wine exe-thumbnailer winetricks
+```
 
 ### 2. Create Runtime User
 
@@ -106,7 +122,11 @@ sudo systemctl start xvfb
 
 ### 4. Install VARA (Wine)
 
-In order to install VARA, you need a display. Since the machine is headless, you won't be able to see the windows. What you need to do is install it remotely from another computer, via X11 Window. On another computer, download the VARA FM and VARA HF installer and copy to target computer. Then follow these steps:
+In order to install VARA, you need a display. Since the machine is headless, you won't be able to see the windows. What you need to do is install it remotely from another computer, via X11 Window. 
+
+For macOS, download: https://www.xquartz.org
+
+On another computer, download the VARA FM and VARA HF installer and copy to target computer. Then follow these steps:
 
 ```
 ssh -Y ham@vara-modem.local
@@ -136,7 +156,7 @@ env -i HOME=/home/vara
 DISPLAY=localhost:10.0 \
 XAUTHORITY=/home/vara/.Xauthority \
 WINEPREFIX=/opt/vara/wineprefix-fm \
-winetricks --unattended winxp dotnet35sp1 vb6run
+winetricks --unattended winxp sound=alsa dotnet35sp1 vb6run
 ```
 
 ```
