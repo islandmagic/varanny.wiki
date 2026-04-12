@@ -1,3 +1,9 @@
+***
+
+👉 For scripts to automate this see [https://github.com/islandmagic/vara-on-a-stick](https://github.com/islandmagic/vara-on-a-stick)
+
+***
+
 A headless, field-deployable VARA FM / VARA HF appliance on Debian Linux with Wine, varanny, rigctld, and built-in Wi-Fi Access Point.
 
 ## Overview
@@ -288,3 +294,4 @@ stop
 - IC-705 integration
 - Wi-Fi AP + Ethernet
 - Remote controlled via varanny
+
